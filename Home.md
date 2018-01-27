@@ -36,4 +36,22 @@ maps:
 ```
 
 ### Templates
-Templates consist of regular API proxy source files (XML, JS, PY files) which may have placeholders. The placeholders can be used inside these files with the following notation: `{{placeholder-name}}`.
+Templates consist of regular API proxy source files (XML, JS, PY files) which may have placeholders. These placeholders can be used inside these files with the following notation: `{{placeholder-name}}`. When deploying or applying the template, the placeholder values are replaced with the actual values (from the manifest or from the arguments passed).
+
+For example, an XML file containing:
+```xml
+<APIProxy>
+    <name>{{name}}</name>
+    <title>{{name}}</title>
+</APIProxy>
+```
+
+And with the placeholder definition `name: my-api-proxy` inside the manifest, will result in the following file:
+```xml
+<APIProxy>
+    <name>my-api-proxy</name>
+    <title>my-api-proxy</title>
+</APIProxy>
+```
+
+Reverse engineering of templates can be done using the extract methods / commands, but is slightly unreliable: if there are multiple placeholders with the same value, the first one will trump all other placeholders. Also, placeholders having very generic values (e.g. "true") might be inferred in unexpected places.
