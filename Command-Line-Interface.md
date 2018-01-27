@@ -1,0 +1,182 @@
+The library exposes several types of commands. The following "global" options may be used in any command:
+
+| long form | short form | effect                  |
+|-----------|------------|-------------------------|
+| --debug   | -d         | show debug messages     |
+| --help    | -h         | show command help       |
+| --silent  | -s         | suppress console output |
+
+## Deployment commands
+
+### Deploy manifest
+`deploy <manifest>`
+
+Deploy API manager artifacts described by the given manifest. Can be used to deploy both proxies and key-value maps.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| manifest          | no       | The path to a manifest file (JSON or YAML).       |
+
+### Deploy all manifests
+`deploy-all <pattern>`
+
+Deploy all the manifests matching the given glob pattern. This command simply expands the [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) and then iteratively calls the `deploy <manifest>` command.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| pattern           | no       | The glob pattern to be expanded.                  |
+
+Options:
+
+| long form | short form | effect                                                    |
+|-----------|------------|-----------------------------------------------------------|
+| --force   | -f         | Continue execution even if one manifest deployment fails. |
+
+### Deploy proxy
+`deploy-proxy <directory> [placeholders...]`
+
+Deploy the API proxy located in the given directory. No manifest file is needed. Instead, the directory contents are used to instantiate a template (if any placeholders are passed), then the contents are archived and uploaded to the API Manager.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| directory         | no       | The directory containing the proxy files.         |
+| placeholders      | yes      | A list of placeholders of the form `name=value`   |
+
+## Template commands
+### Apply template
+`apply-template <source_directory> <target_directory> [placeholders...]`
+
+Applies a template by replacing the given placeholders. Can be done in place if the source and the target directories are the same.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| source_directory  | no       | The directory containing the template.            |
+| target_directory  | no       | The directory where the results should be stored. |
+| placeholders      | yes      | A list of placeholders of the form `name=value`   |
+
+Options:
+
+| long form | short form | effect                      |
+|-----------|------------|-----------------------------|
+| --clean   | -c         | cleans the target directory |
+
+
+### Extract template from manifest
+`extract-template <manifest> [target_directory]`
+
+Extracts a template from an already deployed proxy (described by the given manifest).
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| manifest          | no       | The path to a manifest file (JSON or YAML).       |
+| target_directory  | no       | The directory where the results will be stored.   |
+
+Options:
+
+| long form | short form | effect                      |
+|-----------|------------|-----------------------------|
+| --clean   | -c         | Clean the target directory. |
+
+### Extract template from files
+`extract-template-proxy <source> <target> [placeholders...]`
+
+Extract a template from an existing API proxy files located in the given directory.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| source            | no       | The directory containing the template.            |
+| target            | no       | The directory where the results should be stored. |
+| placeholders      | yes      | A list of placeholders of the form `name=value`   |
+
+Options:
+
+| long form | short form | effect                      |
+|-----------|------------|-----------------------------|
+| --clean   | -c         | Clean the target directory. |
+
+## Build commands
+### Package
+`package <manifest> [target_archive]`
+
+Package the API proxy described by the given manifest into an archive.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| manifest          | no       | The path to a manifest file (JSON or YAML).       |
+| target_archive    | no       | The path where the archive should be saved (including the archive name).   |
+
+### Package all manifests
+`package-all <pattern>`
+
+Packages all the manifests matching the given glob pattern. This command simply expands the [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) and then iteratively calls the `package <manifest>` command. The name of the target archive is generated from the manifest file name.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| pattern           | no       | The glob pattern to be expanded.                  |
+
+Options:
+
+| long form | short form | effect                                                    |
+|-----------|------------|-----------------------------------------------------------|
+| --force   | -f         | Continue execution even if one operation fails.           |
+
+### Package proxy
+`package-proxy <directory> <target_archive> [placeholders...]`
+
+Package the proxy located in the given directory. No manifest file is needed. Instead, the directory contents are used to instantiate a template (if any placeholders are passed), then the contents are archived.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| directory         | no       | The directory containing the proxy files.         |
+| target_archive    | no       | The path where the archive should be saved (including the archive name).   |
+| placeholders      | yes      | A list of placeholders of the form `name=value`   |
+
+## Misc commands
+
+### Download proxy
+`download-proxy <proxy_name> <target_directory>`
+
+Download an already existing API proxy from the API Portal and stores the result in the specified directory.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| proxy_name        | no       | The name of the API Proxy in the API Portal.      |
+| target_directory  | no       | The directory where the results will be stored.   |
+
+Options:
+
+| long form | short form | effect                      |
+|-----------|------------|-----------------------------|
+| --clean   | -c         | Clean the target directory. |
+
+### Upload proxy
+`upload-proxy <archive>`
+
+Upload an API proxy as an archive to the API Portal.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| archive           | no       | Path towards an API Proxy zip file.               |
+
