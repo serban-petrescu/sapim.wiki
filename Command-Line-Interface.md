@@ -180,3 +180,17 @@ Parameters:
 |-------------------|----------|---------------------------------------------------|
 | archive           | no       | Path towards an API Proxy zip file.               |
 
+### Configure
+`config`
+
+Create a `.sapim` configuration file. Prompts will be shown to input the host, user, password and proxy.
+
+Options:
+
+| long form | short form | effect                           |
+|-----------|------------|----------------------------------|
+| --force   | -f         | Overwrite any existing config.   |
+| --global  | -g         | Create the file in the home dir. |
+
+
+
