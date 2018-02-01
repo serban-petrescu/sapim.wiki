@@ -7,6 +7,7 @@ If working behind a proxy server, the HTTPS proxy also must also be configured.
 
 There are several sources from which the configuration is pulled, with the following priority: environment variables > local `.sapim` file > global `.sapim` file
 
+If you have installed the CLI globally, the [config](https://github.com/serban-petrescu/sapim/wiki/Command-Line-Interface#configure) command can be used to create global or local `.sapim` files.
 
 ## Using environment variables
 The following environment variables are used:
