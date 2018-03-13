@@ -6,10 +6,12 @@ The library exposes several types of commands. The following "global" options ma
 | --help    | -h         | show command help       |
 | --silent  | -s         | suppress console output |
 
+The help of the library can be viewed with either the `sapim -h` or `sapim --help` commands.
+
 ## Deployment commands
 
 ### Deploy manifest
-`deploy <manifest>`
+`sapim deploy <manifest>`
 
 Deploy API manager artifacts described by the given manifest. Can be used to deploy both proxies and key-value maps.
 
@@ -20,9 +22,9 @@ Parameters:
 | manifest          | no       | The path to a manifest file (JSON or YAML).       |
 
 ### Deploy all manifests
-`deploy-all <pattern>`
+`sapim deploy-all <pattern>`
 
-Deploy all the manifests matching the given glob pattern. This command simply expands the [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) and then iteratively calls the `deploy <manifest>` command.
+Deploy all the manifests matching the given glob pattern. This command simply expands the [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) and then iteratively calls the `sapim deploy <manifest>` command.
 
 Parameters:
 
@@ -37,7 +39,7 @@ Options:
 | --force   | -f         | Continue execution even if one manifest deployment fails. |
 
 ### Deploy proxy
-`deploy-proxy <directory> [placeholders...]`
+`sapim deploy-proxy <directory> [placeholders...]`
 
 Deploy the API proxy located in the given directory. No manifest file is needed. Instead, the directory contents are used to instantiate a template (if any placeholders are passed), then the contents are archived and uploaded to the API Manager.
 
@@ -50,7 +52,7 @@ Parameters:
 
 ## Template commands
 ### Apply template
-`apply-template <source_directory> <target_directory> [placeholders...]`
+`sapim apply-template <source_directory> <target_directory> [placeholders...]`
 
 Applies a template by replacing the given placeholders. Can be done in place if the source and the target directories are the same.
 
@@ -70,7 +72,7 @@ Options:
 
 
 ### Extract template from manifest
-`extract-template <manifest> [target_directory]`
+`sapim extract-template <manifest> [target_directory]`
 
 Extracts a template from an already deployed proxy (described by the given manifest).
 
@@ -88,7 +90,7 @@ Options:
 | --clean   | -c         | Clean the target directory. |
 
 ### Extract template from files
-`extract-template-proxy <source> <target> [placeholders...]`
+`sapim extract-template-proxy <source> <target> [placeholders...]`
 
 Extract a template from an existing API proxy files located in the given directory.
 
@@ -108,7 +110,7 @@ Options:
 
 ## Build commands
 ### Package
-`package <manifest> [target_archive]`
+`sapim package <manifest> [target_archive]`
 
 Package the API proxy described by the given manifest into an archive.
 
@@ -120,9 +122,9 @@ Parameters:
 | target_archive    | no       | The path where the archive should be saved (including the archive name).   |
 
 ### Package all manifests
-`package-all <pattern>`
+`sapim package-all <pattern>`
 
-Packages all the manifests matching the given glob pattern. This command simply expands the [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) and then iteratively calls the `package <manifest>` command. The name of the target archive is generated from the manifest file name.
+Packages all the manifests matching the given glob pattern. This command simply expands the [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) and then iteratively calls the `sapim package <manifest>` command. The name of the target archive is generated from the manifest file name.
 
 Parameters:
 
@@ -137,7 +139,7 @@ Options:
 | --force   | -f         | Continue execution even if one operation fails.           |
 
 ### Package proxy
-`package-proxy <directory> <target_archive> [placeholders...]`
+`sapim package-proxy <directory> <target_archive> [placeholders...]`
 
 Package the proxy located in the given directory. No manifest file is needed. Instead, the directory contents are used to instantiate a template (if any placeholders are passed), then the contents are archived.
 
@@ -152,7 +154,7 @@ Parameters:
 ## Misc commands
 
 ### Download proxy
-`download-proxy <proxy_name> <target_directory>`
+`sapim download-proxy <proxy_name> <target_directory>`
 
 Download an already existing API proxy from the API Portal and stores the result in the specified directory.
 
@@ -170,7 +172,7 @@ Options:
 | --clean   | -c         | Clean the target directory. |
 
 ### Upload proxy
-`upload-proxy <archive>`
+`sapim upload-proxy <archive>`
 
 Upload an API proxy as an archive to the API Portal.
 
@@ -181,7 +183,7 @@ Parameters:
 | archive           | no       | Path towards an API Proxy zip file.               |
 
 ### Configure
-`config`
+`sapim config`
 
 Create a `.sapim` configuration file. Prompts will be shown to input the host, user, password and proxy.
 
