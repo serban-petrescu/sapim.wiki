@@ -6,7 +6,7 @@ All methods return promise-based results.
 
 Example usage:
 ```js
-    var sapim = require("sapim")();
+    var sapim = require("sapim").default();
     sapim.deployManifest("/path/to/my/manifest.yaml").then(function() {
         console.log("Success!");
     });
