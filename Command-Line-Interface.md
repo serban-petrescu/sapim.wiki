@@ -21,6 +21,10 @@ Parameters:
 |-------------------|----------|---------------------------------------------------|
 | manifest          | no       | The path to a manifest file (JSON or YAML).       |
 
+Example: 
+
+`sapim deploy my-service-manifest.yaml`
+
 ### Deploy all manifests
 `sapim deploy-all <pattern>`
 
@@ -38,6 +42,10 @@ Options:
 |-----------|------------|-----------------------------------------------------------|
 | --force   | -f         | Continue execution even if one manifest deployment fails. |
 
+Example: 
+
+`sapim deploy-all *.yaml`
+
 ### Deploy proxy
 `sapim deploy-proxy <directory> [placeholders...]`
 
@@ -49,6 +57,10 @@ Parameters:
 |-------------------|----------|---------------------------------------------------|
 | directory         | no       | The directory containing the proxy files.         |
 | placeholders      | yes      | A list of placeholders of the form `name=value`   |
+
+Example: 
+
+`sapim deploy-proxy my-proxy-folder/ placeholder-1=value=1 placeholder-2=value-2`
 
 ## Template commands
 ### Apply template
@@ -70,6 +82,9 @@ Options:
 |-----------|------------|-----------------------------|
 | --clean   | -c         | cleans the target directory |
 
+Example: 
+
+`sapim apply-template template-folder/ target-folder/ placeholder-1=value=1 placeholder-2=value-2`
 
 ### Extract template from manifest
 `sapim extract-template <manifest> [target_directory]`
@@ -88,6 +103,10 @@ Options:
 | long form | short form | effect                      |
 |-----------|------------|-----------------------------|
 | --clean   | -c         | Clean the target directory. |
+
+Example: 
+
+`sapim extract-template my-manifest.yaml target-folder/`
 
 ### Extract template from files
 `sapim extract-template-proxy <source> <target> [placeholders...]`
@@ -108,6 +127,10 @@ Options:
 |-----------|------------|-----------------------------|
 | --clean   | -c         | Clean the target directory. |
 
+Example: 
+
+`sapim extract-template-proxy source-folder/ target-folder/ placeholder-1=value=1 placeholder-2=value-2`
+
 ## Build commands
 ### Package
 `sapim package <manifest> [target_archive]`
@@ -120,6 +143,10 @@ Parameters:
 |-------------------|----------|---------------------------------------------------|
 | manifest          | no       | The path to a manifest file (JSON or YAML).       |
 | target_archive    | no       | The path where the archive should be saved (including the archive name).   |
+
+Example: 
+
+`sapim package my-manifest-file.yaml`
 
 ### Package all manifests
 `sapim package-all <pattern>`
@@ -138,6 +165,10 @@ Options:
 |-----------|------------|-----------------------------------------------------------|
 | --force   | -f         | Continue execution even if one operation fails.           |
 
+Example: 
+
+`sapim package-all src/**/*.yaml`
+
 ### Package proxy
 `sapim package-proxy <directory> <target_archive> [placeholders...]`
 
@@ -150,6 +181,10 @@ Parameters:
 | directory         | no       | The directory containing the proxy files.         |
 | target_archive    | no       | The path where the archive should be saved (including the archive name).   |
 | placeholders      | yes      | A list of placeholders of the form `name=value`   |
+
+Example: 
+
+`sapim package-proxy source/ target.zip placeholder-1=value=1 placeholder-2=value-2`
 
 ## Misc commands
 
@@ -171,6 +206,10 @@ Options:
 |-----------|------------|-----------------------------|
 | --clean   | -c         | Clean the target directory. |
 
+Example: 
+
+`sapim download-proxy my-api-manager-proxy target/`
+
 ### Upload proxy
 `sapim upload-proxy <archive>`
 
@@ -181,6 +220,10 @@ Parameters:
 | name              | optional | description                                       |
 |-------------------|----------|---------------------------------------------------|
 | archive           | no       | Path towards an API Proxy zip file.               |
+
+Example: 
+
+`sapim upload-proxy my-archive.zip`
 
 ### Configure
 `sapim config`
