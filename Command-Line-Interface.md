@@ -237,5 +237,53 @@ Options:
 | --force   | -f         | Overwrite any existing config.   |
 | --global  | -g         | Create the file in the home dir. |
 
+### Get proxy URL
+`sapim get-proxy-url <name>`
 
+Retrieves the base URL for the given proxy.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| name              | no       | The name of the API Proxy.                        |
+
+Example: 
+
+`sapim get-proxy-url my-proxy`
+
+### Get manifest URL
+`sapim get-manifest-url <path>`
+
+Retrieves the base URL for the proxy described by the given manifest. The manifest is really only used to find out the API Proxy name.
+
+Parameters:
+
+| name              | optional | description                                       |
+|-------------------|----------|---------------------------------------------------|
+| path              | no       | The path towards the manifest file.               |
+
+Example: 
+
+`sapim get-manifest-url ./path/to/manifest.yaml`
+
+### Get virtual host info
+`sapim get-vhost-info`
+
+Retrieves the information pertaining API Manager virtual host(s); without any options, retrieves the default vhost.
+
+Options:
+
+| long form | short form | parameter(s)   | effect                                     |
+|-----------|------------|----------------|--------------------------------------------|
+| --id      | -i         | <id>           | Uses the given id to select the vhost.     |
+| --all     | -a         | *none*         | Retrieves all the virtual hosts available. |
+
+Examples: 
+
+`sapim get-vhost-info`
+
+`sapim get-vhost-info --id my-vhost-id`
+
+`sapim get-vhost-info --all`
 
