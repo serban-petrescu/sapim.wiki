@@ -278,7 +278,7 @@ Options:
 
 | long form | short form | parameter(s)   | effect                                     |
 |-----------|------------|----------------|--------------------------------------------|
-| --id      | -i         | <id>           | Uses the given id to select the vhost.     |
+| --id      | -i         |  id            | Uses the given id to select the vhost.     |
 | --all     | -a         | *none*         | Retrieves all the virtual hosts available. |
 
 Examples: 
