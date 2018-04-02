@@ -16,8 +16,10 @@ The following environment variables are used:
  - `SAPIM_PASSWORD`: API Portal user password.
  - `HTTPS_PROXY`: the URI of the proxy server to be used for HTTPS connections.
 
+When using the command line, these environment variables may be loaded from a .env file. This is done with the dotenv library, please refer to it to details related to usage. The .env file is searched in the current working directory by default, but this can be overloaded using the [-e](https://github.com/serban-petrescu/sapim/wiki/Command-Line-Interface) switch.
+
 ## Using a .sapim file
-A 'special' JSON configuration file can be used for configuring the library. This file can either be located locally in the current working directory or globally in the home directory. It is automatically picked up by the library.
+A 'special' JSON configuration file can be used for configuring the library. This file can either be located locally in the current working directory or globally in the home directory. It is automatically picked up by the library. The [-c](https://github.com/serban-petrescu/sapim/wiki/Command-Line-Interface) command line switch allows you to specify a different location for this file.
 
 Example `.sapim` file
 ```json
