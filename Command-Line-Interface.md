@@ -5,8 +5,8 @@ The library exposes several types of commands. The following "global" options ma
 | --debug   | -d         | *none*         | show debug messages                        |
 | --help    | -h         | *none*         | show command help                          |
 | --silent  | -s         | *none*         | suppress console output                    |
-| --config  | -c         | <path>         | load the config file from the given path   |
-| --env     | -e         | <path>         | load the .env file from the given path     |
+| --config  | -c         | path           | load the config file from the given path   |
+| --env     | -e         | path           | load the .env file from the given path     |
 
 The help of the library can be viewed with either the `sapim -h` or `sapim --help` commands.
 
